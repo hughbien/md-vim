@@ -15,6 +15,7 @@ syn match mdItalic         "\*[^\*]\+\*"
 syn match mdItalic         "_[^_]\+_"
 syn match mdBold           "\*\*[^\*]\+\*\*"
 syn match mdBold           "__[^_]\+__"
+syn match mdPlaceholder    "{{[^{}]\+}}"
 syn match mdStrike         "\~\~[^~]\+\~\~"
 syn match mdFootnote       "\[\^[^\]]*\]"
 syn match mdHtmlAttr       "\s[^>"]\+" contained
@@ -28,14 +29,14 @@ syn match mdLinkUrl        "([^)]\+)" contained
 syn match mdLink           "\[[^]]*\]([^)]\+)" contains=mdLinkUrl
 syn match mdImg            "!\[[^]]*\]([^)]\+)" contains=mdLinkUrl
 syn match mdHeaderId       /{#[^}]\+}/ contained
-syn match mdHeader         /^.\+\n=\+\s*$/ contains=mdHeaderId,mdCode,mdItalic,mdBold,mdStrike,mdLink,mdUrl,mdImg
-syn match mdHeader2        /^.\+\n-\+\s*$/ contains=mdHeaderId,mdCode,mdItalic,mdBold,mdStrike,mdLink,mdUrl,mdImg
-syn match mdHeader         "^\#.*" contains=mdHeaderId,mdCode,mdItalic,mdBold,mdStrike,mdLink,mdUrl,mdImg
-syn match mdHeader2        "^\##.*" contains=mdHeaderId,mdCode,mdItalic,mdBold,mdStrike,mdLink,mdUrl,mdImg
-syn match mdHeader3        "^\###.*" contains=mdHeaderId,mdCode,mdItalic,mdBold,mdStrike,mdLink,mdUrl,mdImg
-syn match mdHeader4        "^\####.*" contains=mdHeaderId,mdCode,mdItalic,mdBold,mdStrike,mdLink,mdUrl,mdImg
-syn match mdHeader5        "^\#####.*" contains=mdHeaderId,mdCode,mdItalic,mdBold,mdStrike,mdLink,mdUrl,mdImg
-syn match mdHeader6        "^\######.*" contains=mdHeaderId,mdCode,mdItalic,mdBold,mdStrike,mdLink,mdUrl,mdImg
+syn match mdHeader         /^.\+\n=\+\s*$/ contains=mdHeaderId,mdCode,mdItalic,mdBold,mdPlaceholder,mdStrike,mdLink,mdUrl,mdImg
+syn match mdHeader2        /^.\+\n-\+\s*$/ contains=mdHeaderId,mdCode,mdItalic,mdBold,mdPlaceholder,mdStrike,mdLink,mdUrl,mdImg
+syn match mdHeader         "^\#.*" contains=mdHeaderId,mdCode,mdItalic,mdBold,mdPlaceholder,mdStrike,mdLink,mdUrl,mdImg
+syn match mdHeader2        "^\##.*" contains=mdHeaderId,mdCode,mdItalic,mdBold,mdPlaceholder,mdStrike,mdLink,mdUrl,mdImg
+syn match mdHeader3        "^\###.*" contains=mdHeaderId,mdCode,mdItalic,mdBold,mdPlaceholder,mdStrike,mdLink,mdUrl,mdImg
+syn match mdHeader4        "^\####.*" contains=mdHeaderId,mdCode,mdItalic,mdBold,mdPlaceholder,mdStrike,mdLink,mdUrl,mdImg
+syn match mdHeader5        "^\#####.*" contains=mdHeaderId,mdCode,mdItalic,mdBold,mdPlaceholder,mdStrike,mdLink,mdUrl,mdImg
+syn match mdHeader6        "^\######.*" contains=mdHeaderId,mdCode,mdItalic,mdBold,mdPlaceholder,mdStrike,mdLink,mdUrl,mdImg
 syn match mdTask           "\s*\[ \]"
 syn match mdTaskDone       "\s*\[x\].*$"
 syn match mdListItem       "^\s*\(+\|-\|*\)\s"
@@ -43,7 +44,7 @@ syn match mdNumListItem    "^\s*[0-9]\+\.\s"
 syn match mdTableBorder    "^\s*|" contained
 syn match mdTableBorder    "\s|" contained
 syn match mdTableBorder    "\s|\s*$" contained
-syn match mdTableRow       "^\s*|.*|\s*$" contains=mdTableBorder,mdCode,mdItalic,mdBold,mdStrike,mdLink,mdUrl,mdImg
+syn match mdTableRow       "^\s*|.*|\s*$" contains=mdTableBorder,mdCode,mdItalic,mdBold,mdPlaceholder,mdStrike,mdLink,mdUrl,mdImg
 syn match mdTableHead      "^\s*|[-: |]*|\s*$"
 syn match mdSeparator      "^===\+\s*$"
 syn match mdSeparator      "^---\+\s*$"
@@ -91,6 +92,7 @@ endif
 hi def link mdCode           PreProc
 hi def link mdItalic         Function
 hi def link mdBold           Number
+hi def link mdPlaceholder    Identifier
 hi def link mdStrike         Comment
 hi def link mdFootnote       String
 hi def link mdHtmlComment    Comment
